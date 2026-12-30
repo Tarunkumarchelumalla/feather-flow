@@ -3,8 +3,8 @@
 Your own private, Whisper-style dictation for Windows. Hold a button, speak, and your words are typed live into whatever text box you're in: Claude, your browser, chat, notes.
 
 <p align="center">
-  <a href="docs/feather-flow.mp4"><img src="docs/video-preview.gif" width="400" alt="A pixel-art character smashes the Wispr Flow icon and the Feather Flow icon appears behind it. Click to watch the full video."></a><br>
-  <a href="docs/feather-flow.mp4"><b>▶ Watch the full video with sound (32 seconds)</b></a>
+  <img src="docs/feather-flow.webp" width="440" alt="A 32-second animation: a pixel-art character smashes the Wispr Flow icon, talks while his words are typed live, drops all his context into Claude, and points to Feather Flow, free and open source."><br>
+  <a href="https://github.com/Tarunkumarchelumalla/feather-flow/raw/main/docs/feather-flow.mp4">Download the video with sound</a>
 </p>
 
 ## What it looks like
