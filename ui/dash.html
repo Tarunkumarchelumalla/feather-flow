@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Feather Flow</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="dash.css">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-history" viewBox="0 0 20 20"><path d="M4 5.5h12M4 10h12M4 14.5h7"/></symbol>
+<symbol id="i-insights" viewBox="0 0 20 20"><path d="M4 12v-2M8 14.5v-9M12 13V7M16 11V9"/></symbol>
+<symbol id="i-words" viewBox="0 0 20 20"><path d="M4.5 4.5h8a3 3 0 0 1 3 3v8.5h-8a3 3 0 0 1-3-3zM8 8.5h4M8 11.5h2.5"/></symbol>
+<symbol id="i-settings" viewBox="0 0 20 20"><path d="M3.5 6.5h6M14 6.5h2.5M3.5 13.5H6M10.5 13.5h6"/><circle cx="11.8" cy="6.5" r="2.2"/><circle cx="8.2" cy="13.5" r="2.2"/></symbol>
+<symbol id="i-search" viewBox="0 0 20 20"><circle cx="9" cy="9" r="4.8"/><path d="M12.6 12.6L16 16"/></symbol>
+<symbol id="i-copy" viewBox="0 0 20 20"><rect x="7.5" y="7.5" width="8.5" height="8.5" rx="2"/><path d="M12.5 4.5H6a1.8 1.8 0 0 0-1.8 1.8v6.2"/></symbol>
+<symbol id="i-done" viewBox="0 0 20 20"><path d="M5 10.5l3.5 3.5L15.5 7"/></symbol>
+<symbol id="i-play" viewBox="0 0 20 20"><path d="M7 5v10l8-5z"/></symbol>
+<symbol id="i-delete" viewBox="0 0 20 20"><path d="M4.5 6h11M8 6V4.5h4V6M6 6l.700 10h6.6L14 6M8.7 9v4M11.3 9v4"/></symbol>
+<symbol id="i-close" viewBox="0 0 20 20"><path d="M6 6l8 8M14 6l-8 8"/></symbol></svg>
+<nav aria-label="Main"><div class="brand"><img src="icon.svg" alt="">Feather Flow</div>
+<div class="tabs"><i id="glide"></i><button data-tab="history" class="sel"><svg><use href="#i-history"/></svg>History</button><button data-tab="insights"><svg><use href="#i-insights"/></svg>Insights</button><button data-tab="words"><svg><use href="#i-words"/></svg>Dictionary</button><button data-tab="settings"><svg><use href="#i-settings"/></svg>Settings</button></div>
+<div class="tip" id="tip"></div></nav>
+<main>
+<section id="history"><header><h1>History</h1><button id="rec" class="primary"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><b>Start dictation</b></button></header>
+<div class="stats" id="stats"></div>
+<div class="tools"><label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search your words" aria-label="Search your words"></label><select id="range" aria-label="Time range"><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="0" selected>All time</option></select>
+<button id="claude" title="Copies these dictations with a request to analyse them">Copy for Claude</button><button id="export">Export</button></div>
+<div id="list"></div></section>
+<section id="insights" hidden><header><h1>Insights</h1></header><div class="panel"><div class="panelhead"><h2>Words per day</h2><span id="dayinfo"></span></div><div id="days" role="img"></div></div><div class="cols"><div class="panel"><h2>Words you use most</h2><ol id="top"></ol></div><div class="panel"><h2>Where you dictate</h2><ol id="apps"></ol></div></div></section>
+<section id="words" hidden><header><h1>Dictionary</h1></header><p class="lead">Add names and terms to listen for. Fill in the second box to fix a repeated mistake or make a shortcut: say "my email", get your address.</p>
+<form id="addword"><input id="write" placeholder="Write this" aria-label="Write this" required maxlength="2000"><input id="say" placeholder="When it hears (optional)" aria-label="When it hears" maxlength="200"><button class="primary">Add</button></form><div id="wordlist"></div></section>
+<section id="settings" hidden><header><h1>Settings</h1></header>
+<h2>Your button</h2><div class="panel key"><button id="pick" title="Change your button"></button><div><b id="picktitle"></b><small id="keyhint"></small></div></div>
+<h2>Dictation</h2><div class="panel">
+<div class="row"><span><b id="modelabel">How it works</b></span><div class="seg" data-seg="mode" role="radiogroup" aria-labelledby="modelabel"><i></i><button role="radio" value="hold">Hold to talk</button><button role="radio" value="tap">Press on, press off</button></div></div>
+<label class="row"><span><b>Language</b><small>Hindi also writes the English words you mix in.</small></span><select data-set="lang"><option value="auto">Detect English or Hindi</option><option value="en">English</option><option value="hi">Hindi and Hinglish</option></select></label>
+<label class="row"><span><b>Type into the app you're using</b><small>When off, dictations are only saved here.</small></span><input type="checkbox" data-set="type"></label>
+<label class="row"><span><b>Type word by word</b><small>Types while you speak and corrects itself. When off, it types at each pause.</small></span><input type="checkbox" data-set="live"></label>
+<label class="row"><span><b>Remove "um" and "uh"</b></span><input type="checkbox" data-set="fillers"></label></div>
+<h2>Your data</h2><div class="panel">
+<label class="row"><span><b>Keep voice recordings</b><small>Uses about 2 MB per minute of speech.</small></span><input type="checkbox" data-set="audio"></label>
+<div class="row"><span><b>Saved on this PC</b><small id="folder"></small></span><button id="open">Open folder</button></div>
+<div class="row"><span><b>Quit completely</b><small>Closing this window keeps Feather Flow running.</small></span><button id="quit">Quit</button></div></div></section>
+</main><div id="toast" role="status"></div><script src="dash.js"></script></html>

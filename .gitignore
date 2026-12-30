@@ -1,0 +1,7 @@
+dist/
+lib/
+models/
+shots/
+recordings/
+test/audio/
+test/run-*/

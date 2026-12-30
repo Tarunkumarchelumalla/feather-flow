@@ -1,0 +1,13 @@
+/* Shared by the bar and the dashboard: type, colour, motion. Gold means voice, and nothing else. */
+@font-face { font-family: Anek; src: url(anek-latin.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; }
+@font-face { font-family: Anek; src: url(anek-devanagari.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+:root {
+  --ink: #181621; --gold: #f2a71b; --stop: #e5484d;
+  --ease: cubic-bezier(.22, .8, .26, 1); --spring: cubic-bezier(.24, 1.28, .42, 1); --quick: 140ms; --calm: 380ms;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: Anek, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; letter-spacing: inherit; }
+button { border: 0; padding: 0; background: none; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; } }

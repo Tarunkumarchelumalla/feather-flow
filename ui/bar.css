@@ -1,0 +1,24 @@
+html, body { height: 100%; background: transparent; overflow: hidden; color: #f6f5f8; font-size: 14px; font-weight: 500; user-select: none; }
+/* One pill, four sizes. Width and height are set by bar.js; everything inside follows. */
+#bar { position: absolute; left: 50%; bottom: 28px; width: 60px; height: 24px; translate: -50% 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 99px; cursor: grab;
+  background: var(--ink); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .13), 0 1px 2px rgb(10 8 18 / .3), 0 6px 16px rgb(10 8 18 / .28);
+  transition: width var(--calm) var(--spring), height var(--calm) var(--spring), opacity 200ms; }
+#bar:active { cursor: grabbing; }
+.booting #bar { opacity: .75; }
+button { flex: none; display: grid; place-items: center; width: 0; height: 28px; border-radius: 50%; opacity: 0; scale: .6; overflow: hidden; pointer-events: none; transition: width var(--calm) var(--ease), opacity var(--quick), scale var(--calm) var(--spring), background var(--quick), margin var(--calm) var(--ease); }
+button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#cancel, #open { color: #aaa5b8; } #cancel:hover, #open:hover { color: #fff; background: rgb(255 255 255 / .1); }
+#mic { background: var(--gold); color: var(--ink); } #mic i { display: none; width: 10px; height: 10px; border-radius: 3px; background: #fff; } #mic:hover { filter: brightness(1.08); } #mic:active { scale: .92; }
+#stage { flex: 1; min-width: 0; height: 100%; position: relative; }
+#stage > * { position: absolute; inset: 0; margin: auto; }
+/* the feather and its ink are drawn above the pill, so the plume can rise out of it */
+#quill { position: absolute; left: 50%; bottom: 0; width: 560px; height: 120px; translate: -50% 0; pointer-events: none; }
+#text { display: flex; align-items: center; justify-content: center; white-space: nowrap; opacity: 0; translate: 0 5px; transition: opacity 180ms, translate var(--calm) var(--ease); }
+#text kbd { font: inherit; font-weight: 600; color: var(--gold); margin-left: .35em; }
+/* hover: what to press, and two buttons */
+.hover #mic, .hover #open, .on #mic, .on #cancel { width: 28px; opacity: 1; scale: 1; pointer-events: auto; }
+.hover #mic { order: -1; } .hover #mic, .on #cancel { margin-left: 6px; } .hover #open, .on #mic { margin-right: 6px; }
+.hover #text, .note #text, .said #text { opacity: 1; translate: 0 0; }
+/* listening */
+.on #mic { background: var(--stop); } .on #mic i { display: block; } .on #mic .go { display: none; }
+.said #text { justify-content: flex-end; font-weight: 450; overflow: hidden; mask-image: linear-gradient(90deg, #0000, #000 22%); }
